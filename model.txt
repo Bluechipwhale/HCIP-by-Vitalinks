@@ -1,0 +1,15 @@
+Hugging Face SmolLM2-135M-Instruct, Apache 2.0 (see apache.txt)
+Quantized by bartowski, Q4_K_M
+https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF
+Bundled in base64 chunks for offline execution with wllama.
+
+Clinical finding comparison
+NeuML BiomedBERT Small Embeddings, Apache 2.0 (see apache.txt)
+https://huggingface.co/NeuML/biomedbert-small-embeddings
+The app includes an offline similarity index computed from this encoder using
+HPO labels. Model weights are used during preparation only. Term similarity
+does not imply clinical equivalence.
+HPO Consortium release 2026-12-09, https://hpo.jax.org/
+Monarch Phenopacket Store, Danis et al., doi:10.1016/j.xhgg.2024.100371
+HCIP uses aggregate support and a gradient-boosted ranking model. No case
+archive, personal identifiers or individual case reports are bundled.

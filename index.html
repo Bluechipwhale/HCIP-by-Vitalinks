@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HCIP Offline</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:680px;background:#edf5f4;color:#102f3d;font:16px/1.55 system-ui;padding:24px 18px}header{display:flex;justify-content:space-between;color:#07675c;font-weight:700;letter-spacing:1px}small{font-size:12px}h1{line-height:1.1;letter-spacing:-1px}section,article{background:white;border-radius:18px;padding:18px;margin:18px 0}select,input,button{width:100%;border-radius:10px;padding:12px;font:inherit;background:white;border:1px solid #bad2ce;margin:6px 0 12px;color:inherit}button{background:#00685d;color:white;font-weight:600}button:disabled{opacity:.55}footer{font-size:13px;overflow-wrap:anywhere}output{white-space:pre-line}strong{color:#08665a}
+</style>
+<header>HCIP <small>VITALINK / OFFLINE</small></header><a id="edgeOpen" href="edge/index.html" style="display:block;margin:16px 0;padding:18px;background:#0b454c;color:white;border-radius:16px;text-decoration:none;font-weight:bold">EDGE Health Sense · Camera self-check →<br><small>Experimental pulse estimate</small></a>
+<h1>Health guide</h1>
+<div id="guideSlot"></div>
+<nav id="shortcuts" style="display:none;gap:14px;flex-wrap:wrap;margin-bottom:18px">
+<a style="color:#00685d" href="atlas.html">Disease atlas</a>
+<a style="color:#00685d" href="#interview" onclick="event.preventDefault();const panel=document.getElementById('interview');panel.open=true;panel.scrollIntoView()">Symptom review</a>
+<a style="color:#00685d" href="#catalog" onclick="event.preventDefault();const panel=document.getElementById('catalog');panel.open=true;panel.scrollIntoView()">Health library</a></nav>
+<h2>Ask on-device AI</h2>
+Choose a condition and ask about its signs or care. Use general questions only.
+<section><form><label>Choose a topic<select id="topics"></select></label>
+<label>Ask about signs or care<input maxlength="300" id="question" placeholder="What signs are described?"></label>
+<button>Generate summary</button></form><strong id="status" role="status"></strong><output></output></section>
+<details><summary>Profile and source</summary><article></article>
+<footer></footer><p><small>SmolLM2 135M selects sections of local WHO-based profiles. AI can omit important context.</small></p></details>
+<a href="#explorer" id="openComparison" hidden style="color:#00685d">Compare clinical findings</a>
+<script src="topics.js"></script><script src="app.js"></script>
+<script src="associations.js"></script>
+<script src="phenotypes.js"></script><script src="compare.js"></script>
+<script src="semantic.js"></script><script src="learned.js"></script><script src="rerank.js"></script>
+<script src="research-data.js"></script><script src="research-ui.js"></script><script src="wearable.js"></script><script src="library.js"></script><script src="findings.js"></script><script src="interview.js"></script>
+<details id="hospitalPortal"><summary>Shared hospital history · online</summary>
+<p>Shared records require a deployed HCIP server. Use only the HTTPS hostname supplied by your network administrator. Verify the browser address before signing in. Fictional records only.</p>
+<input id="networkHost" aria-label="Portal hostname" placeholder="Hospital network hostname" autocapitalize="none">
+<button id="networkOpen">Open in browser</button></details>
+<script>
+
+document.getElementById('shortcuts').style.display='flex'
+document.getElementById('networkOpen').onclick=()=>{
+ const host=document.getElementById('networkHost').value.trim().toLowerCase().replace(/^https:\/\//,'').replace(/\/(network\/?)?$/,'')
+ if(!/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(host))return alert('Enter a hostname without a path.')
+ if(host.length>253||host.split('.').some(s=>!s||s.length>63||s.startsWith('-')||s.endsWith('-')))return alert('Check the hospital hostname.')
+ if(!confirm('Open https://'+host+'/network/ in your browser? Confirm this address with your hospital before signing in.'))return
+ if(window.HcipBluetooth)window.HcipBluetooth.portal(host)
+ else if(window.webkit?.messageHandlers?.portal)window.webkit.messageHandlers.portal.postMessage(host)
+ else window.open('https://'+host+'/network/','_blank','noopener')
+}
+</script></html>
